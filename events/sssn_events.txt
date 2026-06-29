@@ -1,0 +1,89 @@
+namespace = sssn
+
+# Runs after the vanilla nomads.30 event updates visited_systems_nomad.
+ship_event = {
+	id = sssn.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		owner? = {
+			is_ai = no
+			is_star_seeker_empire = yes
+		}
+	}
+
+	immediate = {
+		owner = {
+			country_event = {
+				id = sssn.2
+			}
+		}
+	}
+}
+
+# Checks notification state after system visits and once per month.
+country_event = {
+	id = sssn.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		is_star_seeker_empire = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				sssn_can_host_festival = yes
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = sssn_host_festival_ready_notified
+					}
+				}
+				create_message = {
+					type = SSSN_HOST_FESTIVAL_READY_MESSAGE_TYPE
+					localization = SSSN_HOST_FESTIVAL_READY_DESC
+					days = 30
+					target = capital_scope
+				}
+				set_country_flag = sssn_host_festival_ready_notified
+			}
+		}
+		else = {
+			remove_country_flag = sssn_host_festival_ready_notified
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = sssn_host_festival_ready_notified
+				}
+				check_variable = {
+					which = visited_systems_nomad
+					value >= 50
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = sssn_star_journal_ready_notified
+					}
+				}
+				create_message = {
+					type = SSSN_STAR_JOURNAL_READY_MESSAGE_TYPE
+					localization = SSSN_STAR_JOURNAL_READY_DESC
+					days = 30
+					target = capital_scope
+				}
+				set_country_flag = sssn_star_journal_ready_notified
+			}
+		}
+		else = {
+			remove_country_flag = sssn_star_journal_ready_notified
+		}
+	}
+}

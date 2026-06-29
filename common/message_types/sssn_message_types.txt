@@ -1,0 +1,27 @@
+message_type = {
+	key = "SSSN_STAR_JOURNAL_READY_MESSAGE_TYPE"
+	icon = "GFX_message_exploration_focus"
+	icon_frame = 1
+
+	name = "SSSN_STAR_JOURNAL_READY_TITLE"
+	message_setting_key = "SSSN_STAR_JOURNAL_READY_SETTING"
+	sound = "relic_activation_the_surveyor"
+	ping = "ping_notification_green"
+
+	default_toast = yes
+	category = other
+}
+
+message_type = {
+	key = "SSSN_HOST_FESTIVAL_READY_MESSAGE_TYPE"
+	icon = "GFX_message_arkship"
+	icon_frame = 1
+
+	name = "SSSN_HOST_FESTIVAL_READY_TITLE"
+	message_setting_key = "SSSN_HOST_FESTIVAL_READY_SETTING"
+	sound = "notification"
+	ping = "ping_notification_green"
+
+	default_toast = yes
+	category = other
+}
